@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raja Lebuhraya — Free Klang Valley Web Demo & Official Beta</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #141a24;
+      --panel-2: #1b2433;
+      --gold: #ffb01f;
+      --crimson: #ff3b5c;
+      --cyan: #24d2ff;
+      --green: #2ce084;
+      --text: #f3f6fb;
+      --muted: #9fb0c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 176, 31, 0.25);
+      padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 900; font-size: 1.25rem; letter-spacing: 0.04em; color: #fff; }
+    .brand span { color: var(--gold); }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 600; font-size: 0.92rem; }
+    nav a { color: var(--text); opacity: 0.88; }
+    nav a:hover { color: var(--gold); opacity: 1; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 20px; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center;
+      padding-top: 16px; padding-bottom: 28px;
+    }
+    @media (max-width: 900px) { .hero, .two-col { grid-template-columns: 1fr !important; } }
+    .badge {
+      display: inline-block; background: rgba(255, 176, 31, 0.16); color: var(--gold);
+      border: 1px solid var(--gold); padding: 4px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 14px; font-weight: 900; }
+    .lead { color: var(--muted); font-size: 1.06rem; margin-bottom: 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 800; font-size: 0.95rem;
+      cursor: pointer; border: none; transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--gold); color: #10131a; }
+    .btn-beta { background: #1f6feb; color: #fff; }
+    .btn-fund { background: #e11d62; color: #fff; }
+    .card {
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 16px; padding: 24px;
+    }
+    .video-box {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 2px solid rgba(255, 176, 31, 0.45); background: #000;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+    }
+    .video-box video { width: 100%; display: block; }
+    .section-title { font-size: 1.75rem; font-weight: 900; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 22px; }
+    /* Demo Viewport */
+    .demo-shell {
+      background: #07090d; border: 2px solid var(--cyan); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 14px 40px rgba(36, 210, 255, 0.12);
+    }
+    .demo-topbar {
+      background: var(--panel-2); padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .route-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .pill {
+      padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+    }
+    .pill.unlocked { background: rgba(44, 224, 132, 0.15); color: var(--green); border: 1px solid rgba(44,224,132,0.4); }
+    .pill.locked { background: rgba(255,255,255,0.05); color: #7e8da4; border: 1px dashed rgba(255,255,255,0.16); cursor: not-allowed; }
+    #demoCanvasWrap { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; background: #0d121b; }
+    #demoCanvasWrap:fullscreen { max-height: none; }
+    #unityIframe { width: 100%; height: 100%; border: 0; display: none; }
+    #arcadeCanvas { width: 100%; height: 100%; display: block; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .qr-card {
+      background: #ffffff; color: #161922; border-radius: 16px; padding: 24px;
+      text-align: center; border: 4px solid #e11d62;
+    }
+    .qr-card img { max-width: 280px; width: 100%; height: auto; border-radius: 12px; margin: 12px auto; display: block; }
+    .iap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .iap-item {
+      background: var(--panel-2); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-tag { font-size: 1.35rem; font-weight: 900; color: var(--gold); margin-top: 12px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 18px; }
+    .gallery img { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08); text-align: center;
+      padding: 28px 20px; color: var(--muted); font-size: 0.88rem; margin-top: 32px;
+    }
+    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 5px; font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">RAJA <span>LEBUHRAYA</span></div>
+  <nav>
+    <a href="#trailer">Trailer</a>
+    <a href="#demo">Play Klang Valley Demo</a>
+    <a href="#testers">Google Group Beta</a>
+    <a href="#fund">Fund via DuitNow QR</a>
+    <a href="#shop">In-App Passes</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <!-- HERO + OFFICIAL TRAILER -->
+  <section class="hero" id="trailer">
+    <div>
+      <span class="badge">Made in Malaysia • 60 FPS Highway Combat</span>
+      <h1>Thread Monsoon Traffic. Kick Rivals. Rule All 16 States.</h1>
+      <p class="lead">
+        Play the <strong>Klang Valley 8-Highway Demo</strong> right in your browser—featuring Selangor, Kuala Lumpur &amp; Putrajaya.
+        Join our Google Play Closed Beta or unlock the full <strong>Jelajah Malaysia</strong> campaign across 39 real highways and 57 motorcycles!
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#demo">&#9654; Play Klang Valley Demo</a>
+        <a class="btn btn-beta" href="#testers">&#128640; Join Google Group Testers</a>
+        <a class="btn btn-fund" href="#fund">&#10084; Support via Malaysia QR</a>
+      </div>
+    </div>
+
+    <div class="video-box">
+      <video id="trailerVid" controls playsinline poster="assets/screen_ldp_rain.jpg">
+        <source src="assets/trailer.mp4" type="video/mp4" />
+      </video>
+      <audio id="trailerAudio" src="assets/trailer_audio.wav" preload="auto"></audio>
+      <div style="padding:10px 14px; background:#101520; font-size:0.82rem; color:#b8c7dc; display:flex; justify-content:space-between; align-items:center;">
+        <span>Official 20s Gameplay Trailer (Synced Synth + Engine Audio)</span>
+        <button onclick="playSyncedTrailer()" style="background:var(--gold); color:#111; border:0; border-radius:6px; padding:4px 10px; font-weight:800; cursor:pointer;">&#9654; Play With Sound</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KLANG VALLEY DEMO SECTION -->
+  <section id="demo" style="margin-top: 24px;">
+    <h2 class="section-title">Browser Demo — Klang Valley Region Unlocked (8 of 39 Roads)</h2>
+    <p class="section-sub">
+      Selangor, Kuala Lumpur, and Putrajaya are <strong>unlocked free</strong> in this web demo. North, Pahang Highlands, South, East Coast Monsoon, and Borneo unlock in the full Google Play release!
+    </p>
+
+    <div class="route-pills">
+      <span class="pill unlocked">&#10003; E5 Shah Alam – Subang</span>
+      <span class="pill unlocked">&#10003; Federal Highway KL</span>
+      <span class="pill unlocked">&#10003; E11 Petaling Jaya – Puchong Rain</span>
+      <span class="pill unlocked">&#10003; E33 Sentul – Gombak Night</span>
+      <span class="pill unlocked">&#10003; E19 Ampang Climb</span>
+      <span class="pill unlocked">&#10003; E20 Putrajaya Express</span>
+      <span class="pill unlocked">&#10003; E13 Kemuning – Shah Alam</span>
+      <span class="pill unlocked">&#10003; E8 Karak Highway</span>
+      <span class="pill locked" onclick="alert('Locked in Web Demo! Join the Google Play Closed Beta or get the Jelajah Malaysia Pass on Android to ride Penang Bridge & Ipoh Karst.')">&#128274; North (Perak, Penang, Kedah, Perlis — 9 Roads)</span>
+      <span class="pill locked" onclick="alert('Locked in Web Demo! Full Android game unlocks Genting & Cameron Highlands.')">&#128274; Pahang Highlands (5 Roads)</span>
+      <span class="pill locked" onclick="alert('Locked in Web Demo! Full Android game unlocks Melaka Heritage & Johor.')">&#128274; South (N. Sembilan, Melaka, Johor — 6 Roads)</span>
+      <span class="pill locked" onclick="alert('Locked in Web Demo! Full Android game unlocks Terengganu & Kelantan Monsoon Coast.')">&#128274; East Coast (4 Roads)</span>
+      <span class="pill locked" onclick="alert('Locked in Web Demo! Full Android game unlocks Sabah, Sarawak & Labuan Pan Borneo.')">&#128274; East Malaysia Borneo (7 Roads)</span>
+    </div>
+
+    <div class="demo-shell">
+      <div class="demo-topbar">
+        <div>
+          <strong style="color:var(--cyan);">LIVE DEMO VIEWPORT</strong>
+          <span style="font-size:0.84rem; color:var(--muted); margin-left:10px;">Controls: <code>A / D</code> or <code>&larr; / &rarr;</code> Steer &bull; <code>Shift</code> Nitro &bull; <code>Q / E</code> or <code>Space</code> Kick Rivals &bull; <code>S</code> Brake</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" style="padding:7px 14px; font-size:0.82rem;" onclick="fullScreen()">&#x26F6; Full Screen</button>
+          <button class="btn" style="padding:7px 14px; font-size:0.82rem; background:#263248; color:#fff;" onclick="restartDemo()">Restart Demo</button>
+        </div>
+      </div>
+
+      <div id="demoCanvasWrap">
+        <iframe id="unityIframe" title="Raja Lebuhraya Klang Valley Unity WebGL Demo" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen></iframe>
+        <canvas id="arcadeCanvas" width="1280" height="720"></canvas>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <img src="assets/screen_ldp_rain.jpg" alt="E11 Puchong Monsoon Rain Reflections" />
+      <img src="assets/screen_federal_combat.jpg" alt="Federal Highway Rival Combat" />
+      <img src="assets/screen_kesas_day.jpg" alt="E5 Shah Alam Industrial Corridor" />
+      <img src="assets/screen_duke_night.jpg" alt="KL Night Skyway 236 km/h Combo" />
+    </div>
+  </section>
+
+  <!-- GOOGLE GROUPS BETA TESTER + DUITNOW QR FUNDING -->
+  <section class="two-col" style="margin-top: 48px;">
+    <!-- Google Groups Beta Card -->
+    <div class="card" id="testers">
+      <span class="badge" style="border-color:var(--cyan); color:var(--cyan); background:rgba(36,210,255,0.12);">Google Play Closed Testing</span>
+      <h2 class="section-title">Become an Official Android Beta Tester</h2>
+      <p style="color:var(--muted); margin-bottom:16px;">
+        Want to unlock all <strong>16 Malaysian states, 39 highways, and 57 motorcycles</strong> on your Android phone before public launch?
+        Google Play grants instant Closed Beta downloads automatically once you join our Google Group!
+      </p>
+
+      <ol style="margin-left:20px; margin-bottom:20px; color:#dce6f5; display:grid; gap:10px;">
+        <li><strong>Step 1:</strong> Join our official tester Google Group using the same Gmail logged into your Google Play Store:
+          <div style="margin-top:6px;">
+            <a id="googleGroupLink" class="btn btn-beta" style="width:100%;" href="https://groups.google.com/g/raja-lebuhraya-testers" target="_blank" rel="noopener">
+              1. Join Google Group (groups.google.com/g/raja-lebuhraya-testers)
+            </a>
+          </div>
+        </li>
+        <li><strong>Step 2:</strong> Click the Google Play Tester Opt-In link and tap <em>"Become a Tester"</em>:
+          <div style="margin-top:6px;">
+            <a id="playOptInLink" class="btn" style="width:100%; background:#238636; color:#fff;" href="https://play.google.com/apps/testing/com.rajalebuhraya.malaysia" target="_blank" rel="noopener">
+              2. Opt-In &amp; Download on Google Play (com.rajalebuhraya.malaysia)
+            </a>
+          </div>
+        </li>
+        <li><strong>Step 3:</strong> Ride 1 road, open <code>Settings &gt; Device Check &gt; Share Report</code>, and post your FPS &amp; feedback in the Google Group!</li>
+      </ol>
+      <p style="font-size:0.83rem; color:var(--muted);">
+        Note: Staying opted-in for 14 days directly helps our Malaysian solo-dev project pass Google Play's Production review gate!
+      </p>
+    </div>
+
+    <!-- DuitNow QR Funding Card -->
+    <div class="qr-card" id="fund">
+      <div style="font-size:0.8rem; font-weight:900; letter-spacing:0.08em; color:#e11d62; text-transform:uppercase;">Back Malaysian Indie Games</div>
+      <h2 style="font-size:1.65rem; font-weight:900; margin:4px 0 6px;">Fund Raja Lebuhraya</h2>
+      <p style="font-size:0.93rem; color:#4b5565; margin-bottom:8px;">
+        100% of contributions go toward server hosting, trademark registration, iOS App Store fees, and new Malaysian bikes &amp; landmarks.
+      </p>
+      <img src="assets/malaysia_national_qr.png" alt="Malaysia National QR - Fund Raja Lebuhraya" />
+      <p style="font-weight:800; font-size:0.95rem; color:#161922;">Scan with MAE, Touch 'n Go eWallet, GrabPay, Boost, or any Malaysian Banking App</p>
+      <p style="font-size:0.82rem; color:#687385; margin-top:6px;">
+        Supporters who post their receipt/handle in the Google Group receive their name in the in-game <em>Gerai Mamak</em> Founder Wall!
+      </p>
+    </div>
+  </section>
+
+  <!-- IN-APP PURCHASES / MONETIZATION PREVIEW -->
+  <section id="shop" style="margin-top: 48px;">
+    <h2 class="section-title">Fair Indie In-App Passes (Zero Pay-to-Win Energy Timers)</h2>
+    <p class="section-sub">Play Klang Valley free without stamina bars. Upgrade inside the Android app whenever you're ready for the nationwide tour.</p>
+    <div class="iap-grid">
+      <div class="iap-item">
+        <div>
+          <span class="badge">Most Popular</span>
+          <h3>Jelajah Malaysia Full Pass</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">Permanently unlocks all 5 remaining regions (North, Pahang, South, East Coast &amp; Borneo — 31 extra highways), all 353 passport landmarks, with no ads.</p>
+        </div>
+        <div class="price-tag">RM 14.90 <span style="font-size:0.85rem; color:var(--muted); font-weight:500;">/ $3.49 USD</span></div>
+      </div>
+
+      <div class="iap-item">
+        <div>
+          <span class="badge" style="border-color:var(--cyan); color:var(--cyan);">Starter Boost</span>
+          <h3>Kapcai Kilat Starter Pack</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">Instant garage unlock of the custom <em>Taufan 250</em> sportbike, 15,000 in-game Bengkel Cash, and 3x Rotan + Teh Tarik highway boosts.</p>
+        </div>
+        <div class="price-tag">RM 6.90 <span style="font-size:0.85rem; color:var(--muted); font-weight:500;">/ $1.49 USD</span></div>
+      </div>
+
+      <div class="iap-item">
+        <div>
+          <span class="badge" style="border-color:var(--crimson); color:var(--crimson);">Collector Edition</span>
+          <h3>Raja Lebuhraya Founder Bundle</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">Includes the Full 16-State Pass + Gold <em>Rimba 800</em> Adventure Bike + All 6 Regional Crew Jacket Skins + Founder Plate.</p>
+        </div>
+        <div class="price-tag">RM 24.90 <span style="font-size:0.85rem; color:var(--muted); font-weight:500;">/ $5.99 USD</span></div>
+      </div>
+
+      <div class="iap-item">
+        <div>
+          <span class="badge" style="border-color:var(--green); color:var(--green);">Bengkel &amp; Gerai</span>
+          <h3>Towkay Bengkel Crate</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">100,000 in-game Bengkel Cash for Stage-5 engine/brake upgrades across your 57-bike collection + 10x Teh Tarik &amp; 10x Nasi Lemak boosts.</p>
+        </div>
+        <div class="price-tag">RM 12.90 <span style="font-size:0.85rem; color:var(--muted); font-weight:500;">/ $2.99 USD</span></div>
+      </div>
+
+      <div class="iap-item">
+        <div>
+          <span class="badge" style="border-color:var(--green); color:var(--green);">Bengkel</span>
+          <h3>Bengkel Cash Small</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">25,000 in-game Bengkel Cash for bikes and upgrades.</p>
+        </div>
+        <div class="price-tag">RM 4.90</div>
+      </div>
+
+      <div class="iap-item">
+        <div>
+          <span class="badge" style="border-color:var(--cyan); color:var(--cyan);">Monthly</span>
+          <h3>Gerai Season Pass</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">A festive rider outfit for every month and double daily Gerai rewards. Renews monthly until you cancel it in Google Play.</p>
+        </div>
+        <div class="price-tag">RM 9.90 <span style="font-size:0.85rem; color:var(--muted); font-weight:500;">/ month</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p><strong>Raja Lebuhraya</strong> (<code>com.rajalebuhraya.malaysia</code>) &copy; 2026 Muhammad Azamuddin Bin Sohaini. Built in Selangor, Malaysia.</p>
+  <p style="margin-top:6px;">Road centrelines derived from &copy; OpenStreetMap contributors (ODbL). <a href="privacy-policy.html">Privacy Policy</a></p>
+</footer>
+
+<script>
+  // Synced trailer video + synthesized soundtrack player
+  const vid = document.getElementById('trailerVid');
+  const aud = document.getElementById('trailerAudio');
+  function playSyncedTrailer() {
+    vid.currentTime = 0; aud.currentTime = 0;
+    vid.play(); aud.play().catch(()=>{});
+  }
+  vid.addEventListener('play', () => { aud.currentTime = vid.currentTime; aud.play().catch(()=>{}); });
+  vid.addEventListener('pause', () => aud.pause());
+  vid.addEventListener('seeked', () => { aud.currentTime = vid.currentTime; });
+
+  // The real game from ./webgl/ loads by itself into #unityIframe as soon as this section comes near the screen.
+  // Until then, or if the folder is missing, the small preview below is shown.
+  const frame = document.getElementById('unityIframe');
+  let real = false;
+  // Some 3D models may not be offered in the EU, the UK and South Korea (Tencent Hunyuan3D licence), so visitors there keep the small preview.
+  const zone = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  const outside = /^(Asia\/Seoul|ROK|GB|Eire|Portugal|Poland|CET|EET|MET|WET|Asia\/(Nicosia|Famagusta)|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta|Indian\/(Reunion|Mayotte)|America\/(Guadeloupe|Martinique|Cayenne|Marigot))$/.test(zone)
+    || (/^Europe\//.test(zone) && !/^Europe\/(Istanbul|Moscow|Kiev|Kyiv|Minsk|Chisinau|Belgrade|Sarajevo|Skopje|Podgorica|Tirane|Zurich|Oslo|Samara|Volgograd|Kaliningrad|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Uzhgorod|Zaporozhye|Tiraspol)$/.test(zone));
+  if (outside) document.querySelector('#demo .section-sub').textContent = 'The full 3D demo is not available in your country. You can try the small preview below and watch the trailer.';
+  function launchUnityWebGL() {
+    if (real || outside) return;
+    fetch('webgl/index.html', { method: 'HEAD' }).then(r => {
+      if (!r.ok || real) return;
+      real = true;
+      document.getElementById('arcadeCanvas').style.display = 'none';
+      frame.style.display = 'block';
+      frame.src = 'webgl/index.html';
+    }).catch(() => {});
+  }
+  function restartDemo() {
+    if (real) frame.src = 'webgl/index.html'; else resetMiniDemo();
+  }
+  function fullScreen() {
+    const box = document.getElementById('demoCanvasWrap');
+    const open = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (open) Promise.resolve(open.call(box)).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
+    if (real) frame.focus();
+  }
+  if ('IntersectionObserver' in window) {
+    const watch = new IntersectionObserver(seen => { if (seen.some(e => e.isIntersecting)) { watch.disconnect(); launchUnityWebGL(); } }, { rootMargin: '200px' });
+    watch.observe(document.getElementById('demoCanvasWrap'));
+  } else launchUnityWebGL();
+
+  // Built-in 60 FPS Klang Valley Interactive Highway Combat Mini-Demo on #arcadeCanvas
+  const canvas = document.getElementById('arcadeCanvas');
+  const ctx = canvas.getContext('2d');
+  const keys = {};
+  window.addEventListener('keydown', e => {
+    if (real) return;
+    keys[e.key.toLowerCase()] = true;
+    if (['arrowleft','arrowright','arrowup',' '].includes(e.key.toLowerCase())) e.preventDefault();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  const routes = [
+    'E5 Shah Alam - Subang (Klang Valley Demo)',
+    'Federal Highway KL (Klang Valley Demo)',
+    'E11 Puchong Monsoon Rain (Klang Valley Demo)',
+    'E33 KL Night Skyway (Klang Valley Demo)'
+  ];
+  let state = {};
+  function resetMiniDemo() {
+    state = {
+      x: 0, speed: 165, nitro: 65, score: 0, combo: 1, dist: 0, routeIdx: 0,
+      kickTimer: 0, kickDir: 0, msg: 'KLANG VALLEY DEMO — NEAR-MISS CARS & KICK RIVALS (Q / E)!', msgT: 180,
+      traffic: [], rivals: [], scroll: 0, gameOver: false
+    };
+    for (let i = 0; i < 6; i++) {
+      state.traffic.push({ lane: [-1.1, -0.36, 0.36, 1.1][i % 4], z: 180 + i * 150, spd: 85 + (i % 3) * 15, col: ['#e8eef7','#2b7de9','#f5b025'][i%3], near: false });
+    }
+    state.rivals.push({ lane: 0.42, z: 260, hp: 2, name: 'Roket (Kapcai Kilat)' });
+  }
+  resetMiniDemo();
+
+  canvas.addEventListener('pointerdown', e => {
+    const rect = canvas.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    if (state.gameOver) { resetMiniDemo(); return; }
+    if (px < 0.33) keys['a'] = true;
+    else if (px > 0.67) keys['d'] = true;
+    else { state.kickTimer = 16; state.kickDir = 1; }
+  });
+  canvas.addEventListener('pointerup', () => { keys['a'] = false; keys['d'] = false; });
+
+  function step() {
+    if (!state.gameOver) {
+      const boosting = (keys['w'] || keys['arrowup']) && state.nitro > 1;
+      const targetSpd = boosting ? 242 : 172;
+      if (boosting) state.nitro = Math.max(0, state.nitro - 0.35);
+      state.speed += (targetSpd - state.speed) * 0.06;
+
+      if (keys['a'] || keys['arrowleft']) state.x -= 0.026;
+      if (keys['d'] || keys['arrowright']) state.x += 0.026;
+      state.x = Math.max(-1.32, Math.min(1.32, state.x));
+
+      if ((keys['q'] || keys['e']) && state.kickTimer <= 0) {
+        state.kickTimer = 16;
+        state.kickDir = keys['q'] ? -1 : 1;
+      }
+      if (state.kickTimer > 0) state.kickTimer--;
+
+      const dz = state.speed * 0.095;
+      state.scroll = (state.scroll + dz) % 80;
+      state.dist += dz * 0.01;
+      state.routeIdx = Math.min(3, Math.floor(state.dist / 25));
+
+      state.traffic.forEach(c => {
+        c.z -= (state.speed - c.spd) * 0.085;
+        if (c.z < 36 && c.z > 8) {
+          const dx = Math.abs(state.x - c.lane);
+          if (dx < 0.22) {
+            state.speed = 90; state.combo = 1; state.msg = 'CRASH! Watch lorry & hatchback lanes!'; state.msgT = 90; c.z = 920;
+          } else if (dx < 0.42 && !c.near) {
+            c.near = true; state.nitro = Math.min(100, state.nitro + 14);
+            state.combo++; state.score += 150 * state.combo;
+            state.msg = 'NEAR MISS! +NITRO  (COMBO x' + state.combo + ')'; state.msgT = 75;
+          }
+        }
+        if (c.z <= 4) {
+          c.z = 880 + Math.random() * 220;
+          c.lane = [-1.1, -0.37, 0.37, 1.1][Math.floor(Math.random() * 4)];
+          c.near = false;
+        }
+      });
+
+      state.rivals.forEach(r => {
+        r.z += ((110) - r.z) * 0.02;
+        r.lane += (state.x + 0.34 - r.lane) * 0.025;
+        if (state.kickTimer === 10 && Math.abs(r.z - 105) < 55 && Math.abs(state.x - r.lane) < 0.58) {
+          state.score += 600 * state.combo;
+          state.nitro = Math.min(100, state.nitro + 25);
+          state.msg = 'COUNTER KICK TAKEDOWN ON ' + r.name.toUpperCase() + '! +600';
+          state.msgT = 110;
+          r.z = 780; r.lane = (Math.random() > 0.5 ? -0.8 : 0.8);
+        }
+      });
+      if (state.msgT > 0) state.msgT--;
+    }
+    if (real) return;
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  function draw() {
+    // Sky & KL Twin-Spire Horizon
+    const g = ctx.createLinearGradient(0, 0, 0, 310);
+    g.addColorStop(0, '#0d182e'); g.addColorStop(1, '#1f3558');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 310);
+
+    // Original Twin-Spire KL Skyline
+    ctx.fillStyle = '#122038';
+    for (let i = 0; i < 18; i++) ctx.fillRect(80 + i * 65, 195 + (i * 29) % 75, 44, 120);
+    ctx.fillStyle = '#294975';
+    ctx.fillRect(592, 125, 22, 185); ctx.fillRect(646, 125, 22, 185);
+    ctx.fillRect(614, 198, 32, 8);
+    ctx.beginPath(); ctx.moveTo(603, 88); ctx.lineTo(595, 125); ctx.lineTo(611, 125); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(657, 88); ctx.lineTo(649, 125); ctx.lineTo(665, 125); ctx.fill();
+
+    // Wet Malaysian Expressway Deck
+    ctx.fillStyle = '#151a22'; ctx.fillRect(0, 310, 1280, 410);
+    ctx.fillStyle = '#202836';
+    ctx.beginPath(); ctx.moveTo(510, 310); ctx.lineTo(770, 310); ctx.lineTo(1220, 720); ctx.lineTo(60, 720); ctx.fill();
+
+    // Lane dashes
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 4;
+    [-0.72, 0, 0.72].forEach(lx => {
+      for (let s = 0; s < 8; s++) {
+        const p0 = ((s * 80 + state.scroll) % 640) / 640;
+        const p1 = Math.min(1, p0 + 0.06);
+        const y0 = 310 + p0 * p0 * 410, y1 = 310 + p1 * p1 * 410;
+        const x0 = 640 + lx * (120 + p0 * p0 * 420), x1 = 640 + lx * (120 + p1 * p1 * 420);
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+    });
+
+    // Draw traffic cars (realistic roof height >= rider helmet)
+    const objs = [
+      ...state.traffic.map(t => ({ ...t, kind: 'car' })),
+      ...state.rivals.map(r => ({ ...r, kind: 'rival' }))
+    ].sort((a, b) => b.z - a.z);
+
+    objs.forEach(o => {
+      if (o.z < 10 || o.z > 900) return;
+      const p = 1 - Math.min(1, o.z / 850);
+      const scale = 0.22 + p * p * 1.15;
+      const sx = 640 + (o.lane - state.x * 0.45) * (135 + p * p * 450);
+      const sy = 312 + p * p * 365;
+      if (o.kind === 'car') {
+        const cw = 132 * scale, ch = 104 * scale;
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath(); ctx.ellipse(sx, sy + 6*scale, cw*0.52, 12*scale, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = o.col;
+        ctx.fillRect(sx - cw/2, sy - ch, cw, ch);
+        ctx.fillStyle = '#192230';
+        ctx.fillRect(sx - cw*0.4, sy - ch*0.88, cw*0.8, ch*0.34);
+        // Red brake taillights + Malaysian black plate
+        ctx.fillStyle = '#ff2a3c';
+        ctx.fillRect(sx - cw*0.46, sy - ch*0.46, cw*0.18, ch*0.14);
+        ctx.fillRect(sx + cw*0.28, sy - ch*0.46, cw*0.18, ch*0.14);
+        ctx.fillStyle = '#0a0c10';
+        ctx.fillRect(sx - cw*0.18, sy - ch*0.28, cw*0.36, ch*0.13);
+      } else {
+        const rw = 48 * scale, rh = 96 * scale;
+        ctx.fillStyle = '#d9383a';
+        ctx.fillRect(sx - rw*0.35, sy - rh*0.85, rw*0.7, rh*0.5);
+        ctx.fillStyle = '#222';
+        ctx.fillRect(sx - rw*0.2, sy - rh*0.45, rw*0.4, rh*0.45);
+        ctx.fillStyle = '#ffb01f'; ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('ROKET', sx - 22, sy - rh - 8);
+      }
+    });
+
+    // Player Helang 250 + Delivery Rider + Articulated Kick Leg
+    const px = 640 + state.x * 210, py = 655;
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.beginPath(); ctx.ellipse(px, py + 12, 34, 11, 0, 0, Math.PI*2); ctx.fill();
+    if (state.kickTimer > 0) {
+      ctx.strokeStyle = '#1d3557'; ctx.lineWidth = 13;
+      ctx.beginPath(); ctx.moveTo(px + state.kickDir * 10, py - 54);
+      ctx.lineTo(px + state.kickDir * 34, py - 62);
+      ctx.lineTo(px + state.kickDir * 68, py - 46); ctx.stroke();
+      ctx.fillStyle = '#ffb01f';
+      ctx.beginPath(); ctx.arc(px + state.kickDir * 72, py - 46, 10, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = '#1c2026'; ctx.fillRect(px - 11, py - 46, 22, 52); // rear tyre
+    ctx.fillStyle = '#1f7a4c'; ctx.fillRect(px - 22, py - 92, 44, 46); // rider jacket
+    ctx.fillStyle = '#e08e26'; ctx.fillRect(px - 24, py - 96, 48, 40); // thermal delivery bag
+    ctx.fillStyle = '#ff7b24'; ctx.beginPath(); ctx.arc(px, py - 112, 15, 0, Math.PI*2); ctx.fill(); // helmet
+    if ((keys['w'] || keys['arrowup']) && state.nitro > 1) {
+      ctx.fillStyle = '#24d2ff';
+      ctx.beginPath(); ctx.arc(px, py - 12, 11 + Math.random()*5, 0, Math.PI*2); ctx.fill();
+    }
+
+    // HUD
+    ctx.fillStyle = 'rgba(10, 14, 22, 0.82)';
+    ctx.fillRect(20, 18, 430, 82); ctx.fillRect(1050, 18, 210, 82);
+    ctx.fillStyle = '#ffb01f'; ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(routes[state.routeIdx], 34, 44);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif';
+    ctx.fillText('SCORE: ' + state.score + '   •   NITRO:', 34, 76);
+    ctx.fillStyle = '#243247'; ctx.fillRect(255, 63, 170, 15);
+    ctx.fillStyle = '#24d2ff'; ctx.fillRect(255, 63, 1.7 * state.nitro, 15);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 34px sans-serif';
+    ctx.fillText(Math.round(state.speed) + ' km/h', 1072, 62);
+    ctx.fillStyle = '#2ce084'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('60 FPS • KLANG VALLEY DEMO', 1068, 86);
+
+    if (state.msgT > 0) {
+      ctx.fillStyle = 'rgba(10,14,22,0.85)'; ctx.fillRect(340, 116, 600, 38);
+      ctx.fillStyle = '#ffb01f'; ctx.font = 'bold 17px sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText(state.msg, 640, 141); ctx.textAlign = 'left';
+    }
+  }
+  requestAnimationFrame(step);
+</script>
+</body>
+</html>
