@@ -222,6 +222,7 @@ window.setCurrency = function(cur) {
 // Demo Viewport: Auto-detect ./webgl/index.html on GitHub Pages + Bulletproof Desktop/Mobile Fullscreen
 let unityLoaded = false;
 let fsIdleTimer = null;
+let fsNoAnswer = null;
 
 function patchSameOriginUnityIframe(ifr) {
   try {
@@ -334,7 +335,10 @@ function fitDemoToPhone() {
   wrap.classList.toggle('turned', full && unityLoaded && upright);
 }
 window.addEventListener('resize', fitDemoToPhone);
-document.addEventListener('fullscreenchange', fitDemoToPhone);
+document.addEventListener('fullscreenchange', () => {
+  if (isNativeFullscreen()) { clearTimeout(fsNoAnswer); setPseudoFullscreen(false); }
+  fitDemoToPhone();
+});
 document.addEventListener('webkitfullscreenchange', fitDemoToPhone);
 
 // The game calls this at the first touch on a phone.
@@ -353,6 +357,7 @@ function setPseudoFullscreen(enable) {
 }
 
 window.exitAnyFullscreen = function() {
+  clearTimeout(fsNoAnswer);
   if (isNativeFullscreen()) {
     const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen;
     if (exitFn) exitFn.call(document).catch(() => {});
@@ -373,6 +378,8 @@ window.toggleDemoFullscreen = function() {
   if (reqFn) {
     try {
       const p = reqFn.call(wrap, { navigationUI: 'hide' });
+      // Browsers inside other apps may never answer. The game then fills the page instead.
+      fsNoAnswer = setTimeout(() => { if (!isNativeFullscreen()) setPseudoFullscreen(true); }, 900);
       if (p && typeof p.then === 'function') {
         p.then(() => {
           if (screen.orientation && screen.orientation.lock) {
