@@ -1,0 +1,24 @@
+{
+  "name": "Raja Lebuhraya",
+  "short_name": "Raja Lebuhraya",
+  "description": "Raja Lebuhraya \u2014 Malaysian Highway Motorcycle Combat Game (Free Klang Valley Web Demo & Android Beta)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#07090E",
+  "theme_color": "#007A4D",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "play_store_graphics/playstore_icon_512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

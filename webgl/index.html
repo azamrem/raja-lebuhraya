@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Raja Lebuhraya: Highway Slam</title>
-<meta name="claude:search" content="Raja Lebuhraya: Highway Slam, a 3D motorcycle racing and combat game on the highways of the Klang Valley, Malaysia. Ride, dodge traffic, kick rivals, earn stars and upgrade bikes. For keyboard, gamepad and touch, in Bahasa Melayu and English.">
+<title>Raja Lebuhraya — Free Klang Valley Web Demo</title>
+<meta name="claude:search" content="Raja Lebuhraya, a 3D motorcycle racing and combat game on the highways of the Klang Valley, Malaysia. Ride, dodge traffic, kick rivals, earn stars and upgrade bikes. For keyboard, gamepad and touch, in Bahasa Melayu and English.">
 <style>
-  html, body { margin: 0; height: 100%; background: #080b13; overflow: hidden; font-family: system-ui, sans-serif; color: #fff; }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+  html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: system-ui, sans-serif; color: #fff; }
+  #unity-container, #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+  #unity-canvas { display: block; touch-action: none; outline: none; }
   #wait, #turn { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #080b13; text-align: center; }
-  #wait small { margin-top: -14px; font-weight: 700; letter-spacing: 3px; }
   #wait b { font-size: 44px; font-style: italic; letter-spacing: 2px; color: #ff7a1a; }
   #bar { width: min(340px, 70vw); height: 10px; border-radius: 5px; background: #232b3b; overflow: hidden; }
   #fill { width: 0; height: 100%; background: #ff7a1a; }
@@ -18,8 +18,8 @@
 </style>
 </head>
 <body>
-<canvas id="unity-canvas" tabindex="-1"></canvas>
-<div id="wait"><b>RAJA LEBUHRAYA</b><small>HIGHWAY SLAM</small><div id="bar"><div id="fill"></div></div><span id="note">Loading the game...</span></div>
+<div id="unity-container"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+<div id="wait"><b>RAJA LEBUHRAYA</b><div id="bar"><div id="fill"></div></div><span id="note">Loading the game...</span></div>
 <div id="turn">Turn your phone sideways.<br>Pusingkan telefon anda.</div>
 <script>
   // Chrome's new way to pause game code breaks Unity 6.7's touch events: each touch raises an error and can count twice.
@@ -38,13 +38,20 @@
     productName: "Raja Lebuhraya Highway Slam",
     productVersion: "1.0.0",
     autoSyncPersistentDataPath: true,
+    matchWebGLToCanvasSize: true,
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
   }, function (share) { document.getElementById("fill").style.width = 100 * share + "%"; })
-    .then(function () { wait.remove(); canvas.focus(); })
+    .then(function (unityInstance) { window.unityInstance = unityInstance; wait.remove(); canvas.focus(); })
     .catch(function (message) { document.getElementById("note").textContent = message; });
+
+  // The keys work again after the page around the game has changed its size or got the focus.
+  addEventListener("focus", function () { canvas.focus(); });
+  addEventListener("resize", function () { if (document.hasFocus()) canvas.focus(); });
 
   // On a phone the first touch fills the screen and turns it sideways, where the browser allows it.
   if (matchMedia("(pointer: coarse)").matches) addEventListener("touchend", function () {
+    // Inside the website the page around the game does it: it can also turn the game on an iPhone.
+    try { if (parent !== window && parent.enterDemoFullscreen) { parent.enterDemoFullscreen(); return; } } catch (e) { }
     var page = document.documentElement;
     if (!page.requestFullscreen) return;
     page.requestFullscreen().then(function () { return screen.orientation.lock("landscape"); }).catch(function () { });

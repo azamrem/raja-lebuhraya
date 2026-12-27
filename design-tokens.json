@@ -1,0 +1,28 @@
+{
+  "brand": "Raja Lebuhraya",
+  "package_id": "com.rajalebuhraya.malaysia",
+  "theme": "Malaysian Expressway Gantry & Monsoon Neon Asphalt",
+  "colors": {
+    "asphalt_950": "#07090E",
+    "asphalt_900": "#0D121B",
+    "asphalt_800": "#151D2B",
+    "asphalt_700": "#1E293B",
+    "llm_highway_green": "#007A4D",
+    "llm_highway_green_bright": "#00A86B",
+    "amber_gold": "#FFB01F",
+    "amber_glow": "#FFD166",
+    "rfid_cyan": "#24D2FF",
+    "duitnow_pink": "#E11D62",
+    "text_primary": "#F4F7FC",
+    "text_muted": "#9EB0C9"
+  },
+  "typography": {
+    "display_font": "'Chakra Petch', system-ui, sans-serif",
+    "body_font": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+    "mono_font": "'JetBrains Mono', ui-monospace, monospace"
+  },
+  "site_title": "Raja Lebuhraya",
+  "repo_slug": "raja-lebuhraya",
+  "canonical_url": "https://azamrem.github.io/raja-lebuhraya/",
+  "privacy_policy_url": "https://azamrem.github.io/raja-lebuhraya/privacy-policy.html"
+}
