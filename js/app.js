@@ -102,14 +102,14 @@ const I18N = {
     hero_lead: 'Play the <strong>Klang Valley 8-Highway Demo</strong> free in your browser—featuring Selangor, Kuala Lumpur &amp; Putrajaya. Join our Google Play Closed Beta or unlock the full <strong>Jelajah Malaysia</strong> campaign across 39 real highways and 57 motorcycles!',
     cta_play: '▶ Play Klang Valley Demo',
     cta_beta: '🚀 Join Google Group Beta',
-    cta_fund: '❤ Fund via DuitNow QR',
     demo_title: 'Browser Demo — Klang Valley Region Unlocked (8 of 39 Roads)',
     demo_sub: 'Selangor, Kuala Lumpur, and Putrajaya are unlocked free in this web demo. Click any locked Malaysian region below to preview what unlocks in the Android game!',
     garage_title: 'Bengkel Garage — 57 Motorcycles Across 12 Classes',
     garage_sub: 'Preview flagship bikes, armoured rider gear, and regional crew leaders. Upgrade engines, tyres, brakes, and liveries with zero stamina timers.',
     beta_title: 'Become an Official Android Beta Tester',
-    fund_title: 'Fund Raja Lebuhraya',
-    iap_title: 'Fair Indie In-App Passes (Zero Pay-to-Win Energy Timers)'
+    donate_scan: 'Scan with any Malaysian bank or e-wallet app.',
+    donate_save: 'Save QR image',
+    donate_note: 'A voluntary donation to the developer.'
   },
   bm: {
     badge_hero: 'Buatan Malaysia • Tempur Lebuhraya 60 FPS',
@@ -117,14 +117,14 @@ const I18N = {
     hero_lead: 'Main <strong>Demo Web Lembah Klang (8 Lebuhraya)</strong> secara percuma terus di pelayar anda—merangkumi Selangor, Kuala Lumpur &amp; Putrajaya. Sertai Beta Tertutup Google Play untuk membuka kempen penuh <strong>Jelajah Malaysia</strong> dengan 39 lebuhraya dan 57 motosikal!',
     cta_play: '▶ Main Demo Lembah Klang',
     cta_beta: '🚀 Sertai Penguji Google Group',
-    cta_fund: '❤ Sokong Melalui QR DuitNow',
     demo_title: 'Demo Pelayar — Lembah Klang Dibuka Percuma (8 daripada 39 Jalan)',
     demo_sub: 'Selangor, Kuala Lumpur dan Putrajaya dibuka percuma dalam demo ini. Klik mana-mana wilayah berkunci di bawah untuk melihat laluan dalam versi penuh Android!',
     garage_title: 'Bengkel Garaj — 57 Motosikal Merentasi 12 Kelas',
     garage_sub: 'Lihat barisan motosikal utama, sut penunggang berperisai dan ketua kru lawan. Naik taraf enjin, tayar dan brek tanpa had tenaga.',
     beta_title: 'Jadi Penguji Rasmi Beta Android',
-    fund_title: 'Tabung Pembangunan Raja Lebuhraya',
-    iap_title: 'Pas Dalam Aplikasi Mesra Pemain (Tiada Bar Stamina)'
+    donate_scan: 'Imbas dengan mana-mana aplikasi bank atau e-dompet Malaysia.',
+    donate_save: 'Simpan imej QR',
+    donate_note: 'Sumbangan sukarela kepada pembangun.'
   }
 };
 
@@ -208,15 +208,6 @@ window.copyGroupLink = function() {
     b.textContent = '✓ Copied Group Link!';
     setTimeout(() => { b.textContent = 'Copy Group URL'; }, 2200);
   });
-};
-
-// Currency Switcher (MYR / USD)
-window.setCurrency = function(cur) {
-  document.querySelectorAll('[data-myr]').forEach(el => {
-    el.textContent = cur === 'USD' ? el.getAttribute('data-usd') : el.getAttribute('data-myr');
-  });
-  document.getElementById('curMYR').classList.toggle('active', cur === 'MYR');
-  document.getElementById('curUSD').classList.toggle('active', cur === 'USD');
 };
 
 // Demo Viewport: Auto-detect ./webgl/index.html on GitHub Pages + Bulletproof Desktop/Mobile Fullscreen

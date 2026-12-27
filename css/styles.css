@@ -399,6 +399,11 @@ body.body-fs-lock {
   margin: 12px auto; display: block; box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 }
 .qr-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.donate { text-align: center; }
+.donate summary { list-style: none; }
+.donate summary::-webkit-details-marker { display: none; }
+.donate .qr-card { max-width: 360px; margin: 18px auto 0; }
+.donate-note { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
 
 /* 6 In-App Passes Grid */
 .iap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }

@@ -39,8 +39,7 @@
       <a href="#demo">Web Demo</a>
       <a href="#garage">57-Bike Garage</a>
       <a href="#testers">Google Group Beta</a>
-      <a href="#fund">DuitNow QR</a>
-      <a href="#shop">In-App Passes</a>
+      <a href="#fund">Sokong pembangun</a>
       <a href="privacy-policy.html">Privacy</a>
       <div class="lang-toggle" aria-label="Language toggle">
         <button id="btnLangEN" class="active" onclick="setLanguage('en')">EN</button>
@@ -63,7 +62,6 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="#demo" data-i18n="cta_play">&#9654; Play Klang Valley Demo</a>
         <a class="btn btn-beta" href="#testers" data-i18n="cta_beta">&#128640; Join Google Group Beta</a>
-        <a class="btn btn-fund" href="#fund" data-i18n="cta_fund">&#10084; Fund via DuitNow QR</a>
       </div>
     </div>
 
@@ -225,8 +223,8 @@
     </div>
   </section>
 
-  <!-- GOOGLE GROUPS BETA TESTER + DUITNOW QR FUNDING -->
-  <section class="two-col" style="margin-top: 52px;">
+  <!-- GOOGLE GROUPS BETA TESTER -->
+  <section style="margin-top: 52px;">
     <div class="card" id="testers">
       <div class="gantry-badge" style="border-color:var(--cyan); color:var(--cyan); background:rgba(36,210,255,0.12);">Google Play Closed Testing</div>
       <h2 class="section-title" data-i18n="beta_title">Become an Official Android Beta Tester</h2>
@@ -262,102 +260,21 @@
       </ul>
     </div>
 
-    <div class="qr-card" id="fund">
-      <div>
-        <div style="font-size:0.78rem; font-weight:900; letter-spacing:0.08em; color:var(--duitnow); text-transform:uppercase;">Back Malaysian Indie Games</div>
-        <h2 style="font-family:var(--font-display); font-size:1.85rem; font-weight:700; margin:4px 0 6px;" data-i18n="fund_title">Fund Raja Lebuhraya</h2>
-        <p style="font-size:0.9rem; color:#4b5565;">
-          100% of contributions support server hosting, trademark registration, iOS App Store fees, and new Malaysian motorcycles &amp; landmarks.
-        </p>
-      </div>
-
-      <img src="assets/malaysia_national_qr.png" alt="Malaysia National QR — Fund Raja Lebuhraya" />
-
-      <div>
-        <p style="font-weight:800; font-size:0.92rem; color:#151922;">
-          Scan with MAE, Touch 'n Go eWallet, GrabPay, Boost, or any Banking App
-        </p>
-        <!-- Essential for mobile visitors who cannot point their camera at their own screen -->
-        <div class="qr-actions">
-          <a class="btn btn-fund btn-sm" href="assets/malaysia_national_qr.png" download="Raja_Lebuhraya_DuitNow_QR.png">
-            &#11015; Save QR Image (Scan from Phone Gallery)
-          </a>
-        </div>
-        <p style="font-size:0.8rem; color:#667185; margin-top:10px;">
-          Post your handle in our Google Group after backing to have your name immortalized on the in-game <em>Gerai Mamak</em> Founder Wall!
-        </p>
-      </div>
-    </div>
   </section>
 
-  <!-- ALL 6 IN-APP PASSES -->
-  <section id="shop" style="margin-top: 52px;">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title" data-i18n="iap_title">Fair Indie In-App Passes (Zero Pay-to-Win Energy Timers)</h2>
-        <p class="section-sub">Play Klang Valley free without stamina bars. Upgrade inside the Android app whenever you're ready for the nationwide tour.</p>
-      </div>
-      <div class="lang-toggle" aria-label="Currency toggle">
-        <button id="curMYR" class="active" onclick="setCurrency('MYR')">MYR (RM)</button>
-        <button id="curUSD" onclick="setCurrency('USD')">USD ($)</button>
-      </div>
-    </div>
-
-    <div class="iap-grid">
-      <div class="iap-item featured">
-        <div>
-          <span class="iap-tag">Most Popular</span>
-          <h3>Jelajah Malaysia Full Pass</h3>
-          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">Permanently unlocks all 5 remaining regions (North, Pahang, South, East Coast &amp; Borneo — 31 extra highways), all 353 passport landmarks, with no ads.</p>
+  <!-- DONATION ONLY: keep every offer, bike, road and price away from this section -->
+  <section class="donate" id="fund" style="margin-top: 52px;">
+    <details>
+      <summary class="btn btn-fund">&#10084; Sokong pembangun</summary>
+      <div class="qr-card">
+        <img src="assets/malaysia_national_qr.png" alt="DuitNow QR" />
+        <p data-i18n="donate_scan">Scan with any Malaysian bank or e-wallet app.</p>
+        <div class="qr-actions">
+          <a class="btn btn-fund btn-sm" href="assets/malaysia_national_qr.png" download="Raja_Lebuhraya_DuitNow_QR.png" data-i18n="donate_save">Save QR image</a>
         </div>
-        <div class="price-tag" data-myr="RM 14.90" data-usd="$3.49 USD">RM 14.90</div>
       </div>
-
-      <div class="iap-item">
-        <div>
-          <span class="iap-tag" style="color:var(--cyan); border-color:rgba(36,210,255,0.4); background:rgba(36,210,255,0.1);">Starter Boost</span>
-          <h3>Kapcai Kilat Starter Pack</h3>
-          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">Instant garage unlock of the custom <em>Taufan 250</em> sportbike, 15,000 in-game Bengkel Cash, and 3x Rotan + Teh Tarik highway boosts.</p>
-        </div>
-        <div class="price-tag" data-myr="RM 6.90" data-usd="$1.49 USD">RM 6.90</div>
-      </div>
-
-      <div class="iap-item featured" style="border-color:var(--duitnow);">
-        <div>
-          <span class="iap-tag" style="color:#ff759f; border-color:rgba(225,29,98,0.5); background:rgba(225,29,98,0.15);">Collector Edition</span>
-          <h3>Raja Lebuhraya Founder Bundle</h3>
-          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">Includes the Full 16-State Pass + Gold <em>Rimba 800</em> Adventure Bike + All 6 Regional Crew Jacket Skins + Founder Plate.</p>
-        </div>
-        <div class="price-tag" data-myr="RM 24.90" data-usd="$5.99 USD">RM 24.90</div>
-      </div>
-
-      <div class="iap-item">
-        <div>
-          <span class="iap-tag" style="color:#5ef2b4; border-color:rgba(20,184,122,0.45); background:rgba(0,122,77,0.2);">Bengkel &amp; Gerai</span>
-          <h3>Towkay Bengkel Crate</h3>
-          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">100,000 in-game Bengkel Cash for Stage-5 engine/brake upgrades across your 57-bike collection + 10x Teh Tarik &amp; 10x Nasi Lemak boosts.</p>
-        </div>
-        <div class="price-tag" data-myr="RM 12.90" data-usd="$2.99 USD">RM 12.90</div>
-      </div>
-
-      <div class="iap-item">
-        <div>
-          <span class="iap-tag">Bengkel</span>
-          <h3>Bengkel Cash Small</h3>
-          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">25,000 in-game Bengkel Cash for faster motorcycle unlocks and performance upgrades.</p>
-        </div>
-        <div class="price-tag" data-myr="RM 4.90" data-usd="$0.99 USD">RM 4.90</div>
-      </div>
-
-      <div class="iap-item">
-        <div>
-          <span class="iap-tag">Monthly Pass</span>
-          <h3>Gerai Season Pass</h3>
-          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">A festive rider outfit every month and double daily Gerai rewards. Renews monthly until cancelled in Google Play.</p>
-        </div>
-        <div class="price-tag" data-myr="RM 9.90 / month" data-usd="$2.49 / month">RM 9.90 / month</div>
-      </div>
-    </div>
+    </details>
+    <p class="donate-note" data-i18n="donate_note">A voluntary donation to the developer.</p>
   </section>
 </div>
 
@@ -371,7 +288,6 @@
     <p id="regCrew" style="color:var(--gold); font-weight:800; font-size:0.9rem; margin-bottom:20px;"></p>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <a class="btn btn-beta btn-sm" style="flex:1;" href="#testers" onclick="closeModals()">Join Android Beta (Free Access)</a>
-      <a class="btn btn-primary btn-sm" style="flex:1;" href="#shop" onclick="closeModals()">View Jelajah Full Pass</a>
     </div>
   </div>
 </div>
